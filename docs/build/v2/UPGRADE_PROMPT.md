@@ -13,13 +13,13 @@ Hard rules:
 3. End with the final report in section 7.
 4. Never add personal facts that are not already in the README. Never add a school, an age, a location or money goals.
 
-Run this prompt only after most of the 20 lab repos have their v0.2 pull requests merged. If fewer than 10 are merged, do steps 1 and 2 only, write what is missing in `docs/HUMAN_STEPS.md`, and stop with the report.
+Work on the branch `upgrade/v2`. Never push to `main`. This run comes after the five flagship upgrades. Read each flagship from `main` if its v0.2 pull request is merged, and from its `upgrade/v2` branch if not. Mark which source you used for each repo in `docs/lab.json`. The profile pull request must say: merge it only after the flagship pull requests it reads from unmerged branches.
 
 ## 1. Gather facts from the lab repos
 
-The 20 lab repos are: agentqueue, calibra-eval, tracefault, toolshape (toolcut), gatedmind, deskbench, askledger, cascadelab, distillroute, recallbench, cpu-rag-lab, splitbench, skilltest (skilltrial), driftpatch, csvmend, handoffpact, permitcheck, shiftlog (gatedcrew), agents-md-census, agentbook.
+The five flagships form one agent reliability stack: agentqueue (run jobs so crashes do not repeat paid calls or side effects), toolshape or toolcut (shape tools so agents use them well), gatedmind (keep answers inside what each person may read), tracefault (find failed runs and group them by cause), calibra-eval (measure agents with judges that are checked first). The other 15 lab repos stay as they are: list them in one compact table with one line each, no claims beyond their current README status line.
 
-1. For each repo, `git clone --depth 1` it into a temp folder (public repos clone without a token). Use the new name if the repo was renamed. GitHub redirects old names.
+1. For each flagship, `git clone --depth 1` it into a temp folder (add `--branch upgrade/v2` when its pull request is not merged) (public repos clone without a token). Use the new name if the repo was renamed. GitHub redirects old names.
 2. From each clone, read: the README status line, the real-model headline, the outside check, the before and after table, the docs site URL, the release version, and the CI badge URL. Read numbers only from the files the README generator uses, never from prose you guess.
 3. Write `docs/lab.json`: one record per repo with name, one-line pitch, area, real headline (number, unit, model tag, date, results file URL), outside check verdict, docs URL, version, and a flag for "real numbers present". A repo with no real numbers gets `null`, not a guess.
 
@@ -35,7 +35,7 @@ Keep the owner's voice: plain, direct, active, no filler, no em dashes, no semic
 Structure:
 
 1. A one-line headline about designing AI systems that run on their own, then two or three short sentences on how the owner works: plans the system, directs agents to build it, and lets tests and evals decide.
-2. "Agent Systems Lab": a short paragraph on what the lab is, then a table generated from `docs/lab.json` by `scripts/build_readme.py`: repo, the question it answers, the real headline result with its model and a link to the file, and the docs link. Group by area: orchestration and durability, evals and observability, cost and routing, business automation, learning.
+2. "Agent reliability stack": one short paragraph and a simple diagram (Mermaid) of how the five fit around one agent: queue, tools, access, traces, evals. Then a table generated from `docs/lab.json` by `scripts/build_readme.py`: repo, the question it answers, the real headline result with model and link to the file, the outside check verdict, the demo link. Then "More experiments": the compact table of the other 15.
 3. "Findings": five to seven bullets, each one a cross-repo finding backed by two or more lab results, with links. Example shape: "Small judges disagree with humans more than with each other: see calibra-eval and deskbench." Write only what the numbers show.
 4. "How it was built": an honest line that AI agents wrote most of the code under the owner's direction, with links to the build prompts in each repo and to the owner's orchestrator setup repo if it exists. This honesty is a strength, so keep it short and plain.
 5. Flagship systems outside the lab that are already in the README: keep them, check their links.
@@ -51,7 +51,7 @@ Build a static hub page in `site/` and deploy it to GitHub Pages with a workflow
 
 Write `docs/HUMAN_STEPS.md` with:
 
-- The recommended six pinned repos, in order, with one line each on why. Prefer repos with real numbers, an outside check and an interactive demo.
+- The recommended six pinned repos, in order: the five flagships plus the one other repo that best supports the story, with one line each on why.
 - The profile settings to check: bio line, website link to the hub page.
 - Any repo renames still pending.
 
