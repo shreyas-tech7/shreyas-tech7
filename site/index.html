@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Shreyas: agent reliability stack</title>
+<style>
+:root { color-scheme: light dark; --bg: #ffffff; --fg: #16181d; --muted: #5b6472; --card: #f5f6f8; --line: #d8dde5; --accent: #2f6fde; }
+@media (prefers-color-scheme: dark) { :root { --bg: #0f1218; --fg: #e6e9ef; --muted: #9aa4b2; --card: #171c25; --line: #2a3240; --accent: #7aa7ff; } }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; }
+main { max-width: 1080px; margin: 0 auto; padding: 2rem 1rem 4rem; }
+h1 { font-size: 2rem; line-height: 1.15; margin: 0 0 0.5rem; }
+h2 { font-size: 1.35rem; margin: 2.5rem 0 0.75rem; }
+p { margin: 0.5rem 0; }
+a { color: var(--accent); }
+.muted { color: var(--muted); }
+nav { display: flex; flex-wrap: wrap; gap: 1rem; margin: 1rem 0 0; font-size: 0.95rem; }
+.table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; }
+table { border-collapse: collapse; width: 100%; font-size: 0.92rem; }
+th, td { text-align: left; vertical-align: top; padding: 0.65rem 0.75rem; border-bottom: 1px solid var(--line); }
+th { background: var(--card); }
+tr:last-child td { border-bottom: 0; }
+.chart { display: grid; gap: 0.9rem; margin-top: 1rem; }
+.bar-row { display: grid; grid-template-columns: 9.5rem 1fr 4.5rem; gap: 0.75rem; align-items: center; text-decoration: none; color: inherit; }
+.bar-name { font-weight: 600; }
+.bar-track { height: 1rem; background: var(--card); border: 1px solid var(--line); border-radius: 999px; overflow: hidden; }
+.bar-fill { display: block; height: 100%; background: var(--accent); border-radius: 999px; }
+.bar-value { text-align: right; font-variant-numeric: tabular-nums; }
+.bar-label { margin: -0.5rem 0 0 10.25rem; font-size: 0.85rem; color: var(--muted); }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 1rem 1.1rem; }
+.card h3 { margin: 0 0 0.2rem; font-size: 1.1rem; }
+.card p { font-size: 0.92rem; }
+.meta { color: var(--muted); font-size: 0.82rem; }
+ul.findings { padding-left: 1.2rem; }
+ul.findings li { margin-bottom: 0.7rem; }
+code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.88em; }
+footer { margin-top: 3rem; color: var(--muted); font-size: 0.88rem; }
+@media (max-width: 640px) { .bar-row { grid-template-columns: 1fr 4rem; } .bar-track { grid-column: 1 / -1; order: 3; } .bar-label { margin-left: 0; } }
+</style>
+</head>
+<body>
+<main>
+<h1>Shreyas: AI systems that run on their own</h1>
+<p>I design AI systems that run on their own, from a queue and tools to access checks and evals. I plan the system, direct agents to build it, and let tests and evals decide if it ships. Every project runs on free tiers first and reports its limits.</p>
+<nav>
+<a href="#stack">Lab table</a>
+<a href="#chart">Headline rates</a>
+<a href="#findings">Findings</a>
+<a href="#cards">Repos</a>
+<a href="https://github.com/shreyas-tech7">github.com/shreyas-tech7</a>
+</nav>
+
+<h2 id="stack">Agent reliability stack</h2>
+<p>Five small public tools cover one agent run: agentqueue keeps jobs durable, toolshape shapes the tools, gatedmind enforces who may read what, tracefault groups failed runs by cause, and calibra-eval checks the judge before it grades anything.</p>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Repo</th><th>Question it answers</th><th>Real headline</th><th>Outside check</th><th>Demo</th></tr></thead>
+<tbody>
+<tr><td><a href="https://github.com/shreyas-tech7/agentqueue">agentqueue</a></td><td>Can an agent job crash without repeating paid calls or side effects?</td><td><strong>0 duplicate effects</strong> and 0 of 1,200 jobs lost across 6 runs and 130 worker kills (llama3.2:1b and qwen2.5:1.5b, 2026-12-05) <a href="https://github.com/shreyas-tech7/agentqueue/blob/main/results/record/main-3/summary.json">results</a></td><td>huey on SQLite lost 41 of 1,200 jobs (3.4%) against 0 for agentqueue, paired p = 0.031. <a href="https://github.com/shreyas-tech7/agentqueue/blob/main/results/record/main-3/summary.json">results</a></td><td><a href="https://shreyas-tech7.github.io/agentqueue/">docs site and browser demo</a></td></tr>
+<tr><td><a href="https://github.com/shreyas-tech7/toolshape">toolshape</a> (<code>upgrade/v2</code>)</td><td>Which tool shape lets an agent use tools well?</td><td><strong>60%</strong> pass rate on 40 tasks in shape D, task tools (qwen2.5:7b, 2026-12-08) <a href="https://github.com/shreyas-tech7/toolshape/blob/upgrade/v2/results/record/full-2/qwen2.5-7b-s1/state.json">results</a> <a href="https://github.com/shreyas-tech7/toolshape/blob/upgrade/v2/results/record/full-2/qwen2.5-7b-s2/state.json">seed 2</a></td><td>Tool list 86.3% smaller and input tokens 73.0% lower for llama3.2:3b, against 99.95% tool list and 78.5% input token savings in published work, but shape C passed 0% to 2% of tasks. <a href="https://github.com/shreyas-tech7/toolshape/blob/upgrade/v2/results/outside_check.json">results</a></td><td><span class="muted">No live demo</span></td></tr>
+<tr><td><a href="https://github.com/shreyas-tech7/gatedmind">gatedmind</a></td><td>How do you keep answers inside what each person may read?</td><td><strong>0 leaks in 280 questions</strong> mode 1 pre-filter, seed 2, also 0 in 280 for post-filter (qwen2.5:3b and llama3.2:3b, 2026-12-07) <a href="https://github.com/shreyas-tech7/gatedmind/blob/main/results/llm-qwen2.5-3b-seed2.json">results</a></td><td>OpenFGA v1.23.0 agreed with the built-in resolver on all 12,120 person and document pairs on both seeds, with 0 disagreements. <a href="https://github.com/shreyas-tech7/gatedmind/blob/main/results/openfga-seed2.json">results</a></td><td><span class="muted">No live demo</span></td></tr>
+<tr><td><a href="https://github.com/shreyas-tech7/tracefault">tracefault</a></td><td>Which agent runs failed, and what do they have in common?</td><td><strong>16/150 (10.7%) and 37/150 (24.7%)</strong> real-model traces flagged by any detector in run r3-persistent-2026-12-04 (llama3-2-3b and qwen2-5-3b, 2026-12-04) <a href="https://github.com/shreyas-tech7/tracefault/blob/main/results/record-summary.json">results</a></td><td>Flagged public runs resolved 7.6% (12 of 157) against 30.1% (43 of 143) for unflagged runs. context_overflow fired on 0 of 85 runs that ended by exhausting context. <a href="https://github.com/shreyas-tech7/tracefault/blob/main/results/real-eval.json">results</a></td><td><span class="muted">No live demo</span></td></tr>
+<tr><td><a href="https://github.com/shreyas-tech7/calibra-eval">calibra-eval</a></td><td>Has the judge been checked before it measures the agent?</td><td><strong>0.580 agreement with the human pick</strong> on 400 MT-Bench votes with ties kept, best of 4 small open judges (qwen2.5:7b, 2026-12-06) <a href="https://github.com/shreyas-tech7/calibra-eval/blob/main/results/real/judge_qwen2.5-7b.json">results</a></td><td>Agreement is 0.080 below the paper&#x27;s GPT-4 pair (0.660) and 0.050 below human-human (0.630). <a href="https://github.com/shreyas-tech7/calibra-eval/blob/main/results/real/judge_qwen2.5-7b.json">results</a></td><td><span class="muted">No live demo</span></td></tr>
+</tbody>
+</table>
+</div>
+<p class="muted">Pull request 5 is not merged. Read from upgrade/v2. Merge toolshape first.</p>
+
+<h2 id="chart">Real headline rates</h2>
+<p class="muted">Each bar is that repo's own headline rate from its results files. The rates measure different things, so compare each bar with its label, not with its neighbour. Click a bar to open the repo.</p>
+<div class="chart">
+<div class="chart-item"><a class="bar-row" href="https://github.com/shreyas-tech7/agentqueue"><span class="bar-name">agentqueue</span><span class="bar-track"><span class="bar-fill" style="width:100.0%"></span></span><span class="bar-value">100.0%</span></a><p class="bar-label">jobs completed with one effect</p></div>
+<div class="chart-item"><a class="bar-row" href="https://github.com/shreyas-tech7/toolshape"><span class="bar-name">toolshape</span><span class="bar-track"><span class="bar-fill" style="width:60.0%"></span></span><span class="bar-value">60%</span></a><p class="bar-label">pass rate, shape D task tools, qwen2.5:7b</p></div>
+<div class="chart-item"><a class="bar-row" href="https://github.com/shreyas-tech7/gatedmind"><span class="bar-name">gatedmind</span><span class="bar-track"><span class="bar-fill" style="width:94.8%"></span></span><span class="bar-value">94.8%</span></a><p class="bar-label">accuracy, pre-filter, llama3.2:3b, seed 2</p></div>
+<div class="chart-item"><a class="bar-row" href="https://github.com/shreyas-tech7/tracefault"><span class="bar-name">tracefault</span><span class="bar-track"><span class="bar-fill" style="width:90.0%"></span></span><span class="bar-value">90.0%</span></a><p class="bar-label">failing runs flagged, blind labels</p></div>
+<div class="chart-item"><a class="bar-row" href="https://github.com/shreyas-tech7/calibra-eval"><span class="bar-name">calibra-eval</span><span class="bar-track"><span class="bar-fill" style="width:58.0%"></span></span><span class="bar-value">58.0%</span></a><p class="bar-label">agreement with human votes, qwen2.5:7b</p></div>
+</div>
+
+<h2 id="findings">Findings</h2>
+<ul class="findings">
+<li><strong>Small open models stress a system but do not settle a ranking.</strong> In <a href="https://github.com/shreyas-tech7/toolshape/tree/upgrade/v2/results/record">toolshape</a>, <code>llama3.2:3b</code> and <code>qwen2.5:3b</code> passed at most 42% of tasks in shape D and 0% in shape C. In <a href="https://github.com/shreyas-tech7/calibra-eval/blob/main/results/real/judge_qwen2.5-7b.json">calibra-eval</a>, the best of four small open judges, <code>qwen2.5:7b</code>, agreed with 400 MT-Bench human votes 0.580 of the time, against 0.660 reported for GPT-4 in the paper.</li>
+<li><strong>A cheaper design or a later cleanup can cost more than it saves.</strong> In <a href="https://github.com/shreyas-tech7/gatedmind/blob/main/results/llm-qwen2.5-3b-seed2.json">gatedmind</a>, redaction after the answer leaked 1 of 560 answers on seed 2, and against qwen2.5:3b an attacker got 5 of 15 goals past it in an automated red-team run. Pre-filter and post-filter leaked 0 of 560 answers and 0 of 15 red-team goals. In <a href="https://github.com/shreyas-tech7/toolshape/tree/upgrade/v2/results/record">toolshape</a>, shape C used 73.0% fewer input tokens for <code>llama3.2:3b</code> but passed 0% of tasks, and it passed 0% to 2% across all three models.</li>
+<li><strong>No lost jobs and no duplicate effects are two different guarantees.</strong> <a href="https://github.com/shreyas-tech7/agentqueue/blob/main/results/record/main-3/summary.json">agentqueue</a> applied 0 duplicate side effects and lost 0 of 1,200 jobs across 6 runs and 130 worker kills. huey lost 41 of 1,200 jobs (3.4%) with 0 duplicates, and the naive retry loop sent 4 duplicate side effects with 0 missing. <a href="https://github.com/shreyas-tech7/tracefault/blob/main/results/real-eval.json">tracefault</a> shows the same split in detection: repeated calls had 100.0% recall but 27.7% precision, and timeout had 80.0% recall with 84.2% precision.</li>
+<li><strong>Outside checks confirm the core rules and show where the numbers stop.</strong> <a href="https://github.com/shreyas-tech7/gatedmind/blob/main/results/openfga-seed2.json">gatedmind</a>&#x27;s access resolver agreed with OpenFGA v1.23.0 on all 12,120 person and document pairs on both seeds, with 0 disagreements. <a href="https://github.com/shreyas-tech7/agentqueue/blob/main/results/record/main-3/summary.json">agentqueue</a>&#x27;s huey comparison found 41 missing jobs of 1,200 with p = 0.031. <a href="https://github.com/shreyas-tech7/tracefault/blob/main/results/real-eval.json">tracefault</a>&#x27;s flagged public runs resolved 7.6% of the time (12 of 157) against 30.1% (43 of 143) for unflagged runs. <a href="https://github.com/shreyas-tech7/calibra-eval/blob/main/results/real/judge_qwen2.5-7b.json">calibra-eval</a>&#x27;s best judge sat 0.080 below the paper&#x27;s GPT-4 agreement of 0.660.</li>
+<li><strong>Real runs break in ways scripted tests do not predict.</strong> <a href="https://github.com/shreyas-tech7/tracefault/blob/main/results/real-eval.json">tracefault</a> flagged 37.8% of clean public runs (31 of 82), and its context_overflow detector fired on 0 of 85 runs that ended by exhausting context. <a href="https://github.com/shreyas-tech7/toolshape/blob/upgrade/v2/README.md">toolshape</a> found that 119 of 238 failed shape C episodes ended with an empty reply, a call written as text or giving up.</li>
+<li><strong>More parts do not always help.</strong> <a href="https://github.com/shreyas-tech7/calibra-eval/blob/main/results/real/ensembles.json">calibra-eval</a>&#x27;s majority of three model families agreed with humans 0.383 of the time against 0.580 for the best single judge (p &lt; 0.001), and swap-and-average of three families reached 0.600 with no clear difference from its bar. <a href="https://github.com/shreyas-tech7/gatedmind/blob/main/results/redactor-seed2.json">gatedmind</a>&#x27;s overlap redactor plus embeddings scored the same as overlap alone, 0 leaks in 280 questions per model.</li>
+</ul>
+
+<h2 id="cards">One card per repo</h2>
+<div class="cards">
+<article class="card"><h3><a href="https://github.com/shreyas-tech7/agentqueue">agentqueue</a></h3><p class="meta">v0.2.0 &middot; Queue and durability &middot; source: main</p><p>Can an agent job crash without repeating paid calls or side effects?</p><p><strong>0 duplicate effects</strong> and 0 of 1,200 jobs lost across 6 runs and 130 worker kills (llama3.2:1b and qwen2.5:1.5b, 2026-12-05)</p><p><strong>Outside check:</strong> huey on SQLite lost 41 of 1,200 jobs (3.4%) against 0 for agentqueue, paired p = 0.031.</p><p>v0.2.0. Real open models ran on GitHub Actions.</p><p class="meta">v0.2.0 upgrade pull request 9 merged. Read from main.</p><p><a href="https://github.com/shreyas-tech7/agentqueue">repo</a> &middot; <a href="https://github.com/shreyas-tech7/agentqueue/blob/main/results/record/main-3/summary.json">headline results</a> &middot; <a href="https://github.com/shreyas-tech7/agentqueue/blob/main/results/record/main-3/summary.json">outside check</a> &middot; <a href="https://shreyas-tech7.github.io/agentqueue/">docs site and browser demo</a></p></article>
+<article class="card"><h3><a href="https://github.com/shreyas-tech7/toolshape">toolshape</a></h3><p class="meta">v0.2.0 &middot; Tools &middot; source: upgrade/v2</p><p>Which tool shape lets an agent use tools well?</p><p><strong>60%</strong> pass rate on 40 tasks in shape D, task tools (qwen2.5:7b, 2026-12-08)</p><p><strong>Outside check:</strong> Tool list 86.3% smaller and input tokens 73.0% lower for llama3.2:3b, against 99.95% tool list and 78.5% input token savings in published work, but shape C passed 0% to 2% of tasks.</p><p>v0.2.0, tool shapes compared on two APIs. Real open models ran over MCP in GitHub Actions.</p><p class="meta">Pull request 5 is not merged. Read from upgrade/v2. Merge toolshape first.</p><p><a href="https://github.com/shreyas-tech7/toolshape">repo</a> &middot; <a href="https://github.com/shreyas-tech7/toolshape/blob/upgrade/v2/results/record/full-2/qwen2.5-7b-s1/state.json">headline results</a> &middot; <a href="https://github.com/shreyas-tech7/toolshape/blob/upgrade/v2/results/outside_check.json">outside check</a> &middot; <span class="muted">docs site pending Pages</span></p></article>
+<article class="card"><h3><a href="https://github.com/shreyas-tech7/gatedmind">gatedmind</a></h3><p class="meta">v0.2.0 &middot; Access control &middot; source: main</p><p>How do you keep answers inside what each person may read?</p><p><strong>0 leaks in 280 questions</strong> mode 1 pre-filter, seed 2, also 0 in 280 for post-filter (qwen2.5:3b and llama3.2:3b, 2026-12-07)</p><p><strong>Outside check:</strong> OpenFGA v1.23.0 agreed with the built-in resolver on all 12,120 person and document pairs on both seeds, with 0 disagreements.</p><p>v0.2.0. A working demo with a leak benchmark. It is a demo, not a security product.</p><p class="meta">v0.2.0 upgrade pull request 4 merged. Read from main.</p><p><a href="https://github.com/shreyas-tech7/gatedmind">repo</a> &middot; <a href="https://github.com/shreyas-tech7/gatedmind/blob/main/results/llm-qwen2.5-3b-seed2.json">headline results</a> &middot; <a href="https://github.com/shreyas-tech7/gatedmind/blob/main/results/openfga-seed2.json">outside check</a> &middot; <span class="muted">docs site pending Pages</span></p></article>
+<article class="card"><h3><a href="https://github.com/shreyas-tech7/tracefault">tracefault</a></h3><p class="meta">v0.2.0 &middot; Traces and failure grouping &middot; source: main</p><p>Which agent runs failed, and what do they have in common?</p><p><strong>16/150 (10.7%) and 37/150 (24.7%)</strong> real-model traces flagged by any detector in run r3-persistent-2026-12-04 (llama3-2-3b and qwen2-5-3b, 2026-12-04)</p><p><strong>Outside check:</strong> Flagged public runs resolved 7.6% (12 of 157) against 30.1% (43 of 143) for unflagged runs. context_overflow fired on 0 of 85 runs that ended by exhausting context.</p><p>v0.2.0. Real-model numbers come from results/real-eval.json and results/record-summary.json.</p><p class="meta">v0.2.0 upgrade pull request 9 merged. Read from main.</p><p><a href="https://github.com/shreyas-tech7/tracefault">repo</a> &middot; <a href="https://github.com/shreyas-tech7/tracefault/blob/main/results/record-summary.json">headline results</a> &middot; <a href="https://github.com/shreyas-tech7/tracefault/blob/main/results/real-eval.json">outside check</a></p></article>
+<article class="card"><h3><a href="https://github.com/shreyas-tech7/calibra-eval">calibra-eval</a></h3><p class="meta">v0.2.0 &middot; Evals and judges &middot; source: main</p><p>Has the judge been checked before it measures the agent?</p><p><strong>0.580 agreement with the human pick</strong> on 400 MT-Bench votes with ties kept, best of 4 small open judges (qwen2.5:7b, 2026-12-06)</p><p><strong>Outside check:</strong> Agreement is 0.080 below the paper&#x27;s GPT-4 pair (0.660) and 0.050 below human-human (0.630).</p><p>v0.2.0. Real open models judged model answers and public human votes on GitHub&#x27;s free runners.</p><p class="meta">v0.2.0 upgrade pull request 9 merged. Read from main.</p><p><a href="https://github.com/shreyas-tech7/calibra-eval">repo</a> &middot; <a href="https://github.com/shreyas-tech7/calibra-eval/blob/main/results/real/judge_qwen2.5-7b.json">headline results</a> &middot; <a href="https://github.com/shreyas-tech7/calibra-eval/blob/main/results/real/judge_qwen2.5-7b.json">outside check</a> &middot; <span class="muted">docs site pending Pages</span></p></article>
+</div>
+
+<footer>
+<p>Updated 2026-12-15. Source data: docs/lab.json in <a href="https://github.com/shreyas-tech7/shreyas-tech7">shreyas-tech7/shreyas-tech7</a>. Only public repos are linked.</p>
+</footer>
+</main>
+</body>
+</html>
