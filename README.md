@@ -208,6 +208,26 @@ Runs LLM jobs that survive crashes, stay inside free-tier rate limits and never 
 
 ---
 
+## Portfolio checker
+
+`scripts/portfolio_check.py` checks public repos for portfolio readiness with the Python standard library only. No token is needed for public reads.
+
+```bash
+python3 scripts/portfolio_check.py --all --queue queue-result.json
+```
+
+Options: `--json` prints JSON. `--dry-run` lists the repos without checks. `--timeout 5` sets the HEAD timeout. `--queue <path>` reads a queue file with repo rows and tiers, then writes the checked repo list back with a verdict. A single repo also works: `python3 scripts/portfolio_check.py shreyas-tech7/agentqueue`.
+
+It runs 8 checks: README heading matches the repo name, quick start command block, CI state on the default branch, README links by one HEAD request, LICENSE file and id, AGENTS.md and README.md pair, leftover draft markers in README or docs, and linked image paths. Each repo gets one verdict: `ready`, `needs-work` or `blocked`. `blocked` means the repo or its README cannot be read, or an API call is rate-limited.
+
+Run the offline tests:
+
+```bash
+python3 scripts/test_portfolio_check.py
+```
+
+---
+
 <div align="center">
 
 <img src="https://capsule-render.vercel.app/api?type=waving&color=0:8B5CF6,50:1F6FEB,100:0D1117&height=120&section=footer" width="100%" alt="Footer banner" />
