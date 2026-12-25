@@ -1,0 +1,231 @@
+{
+  "meta": {
+    "title": "Shreyas: agent reliability stack",
+    "updated": "2026-12-15",
+    "public_repo_count": 16,
+    "note": "Five flagship lab repos are public. The other lab experiments are private and are not named or linked. toolshape is read from upgrade/v2 because pull request 5 is not merged. The other four flagships are read from main."
+  },
+  "repos": [
+    {
+      "name": "agentqueue",
+      "repo_url": "https://github.com/shreyas-tech7/agentqueue",
+      "source_ref": "main",
+      "source_note": "v0.2.0 upgrade pull request 9 merged. Read from main.",
+      "pitch": "Can an agent job crash without repeating paid calls or side effects?",
+      "area": "Queue and durability",
+      "version": "0.2.0",
+      "status_line": "v0.2.0. Real open models ran on GitHub Actions.",
+      "headline": {
+        "number": "0 duplicate effects",
+        "unit": "and 0 of 1,200 jobs lost across 6 runs and 130 worker kills",
+        "model_tag": "llama3.2:1b and qwen2.5:1.5b",
+        "date": "2026-12-05",
+        "results_url": "https://github.com/shreyas-tech7/agentqueue/blob/main/results/record/main-3/summary.json"
+      },
+      "outside_check": {
+        "verdict": "huey on SQLite lost 41 of 1,200 jobs (3.4%) against 0 for agentqueue, paired p = 0.031.",
+        "results_url": "https://github.com/shreyas-tech7/agentqueue/blob/main/results/record/main-3/summary.json"
+      },
+      "docs_url": "https://shreyas-tech7.github.io/agentqueue/",
+      "docs_live": true,
+      "demo_url": "https://shreyas-tech7.github.io/agentqueue/",
+      "demo_label": "docs site and browser demo",
+      "chart_value": 100.0,
+      "chart_display": "100.0%",
+      "chart_label": "jobs completed with one effect",
+      "real_numbers": true,
+      "badge_url": "https://github.com/shreyas-tech7/agentqueue/actions/workflows/ci.yml/badge.svg"
+    },
+    {
+      "name": "toolshape",
+      "repo_url": "https://github.com/shreyas-tech7/toolshape",
+      "source_ref": "upgrade/v2",
+      "source_note": "Pull request 5 is not merged. Read from upgrade/v2. Merge toolshape first.",
+      "pitch": "Which tool shape lets an agent use tools well?",
+      "area": "Tools",
+      "version": "0.2.0",
+      "status_line": "v0.2.0, tool shapes compared on two APIs. Real open models ran over MCP in GitHub Actions.",
+      "headline": {
+        "number": "60%",
+        "unit": "pass rate on 40 tasks in shape D, task tools",
+        "model_tag": "qwen2.5:7b",
+        "date": "2026-12-08",
+        "results_url": "https://github.com/shreyas-tech7/toolshape/blob/upgrade/v2/results/record/full-2/qwen2.5-7b-s1/state.json",
+        "results_url_extra": "https://github.com/shreyas-tech7/toolshape/blob/upgrade/v2/results/record/full-2/qwen2.5-7b-s2/state.json"
+      },
+      "outside_check": {
+        "verdict": "Tool list 86.3% smaller and input tokens 73.0% lower for llama3.2:3b, against 99.95% tool list and 78.5% input token savings in published work, but shape C passed 0% to 2% of tasks.",
+        "results_url": "https://github.com/shreyas-tech7/toolshape/blob/upgrade/v2/results/outside_check.json"
+      },
+      "docs_url": "https://shreyas-tech7.github.io/toolshape/viewer/",
+      "docs_live": false,
+      "demo_url": null,
+      "demo_label": "No live demo",
+      "chart_value": 60,
+      "chart_display": "60%",
+      "chart_label": "pass rate, shape D task tools, qwen2.5:7b",
+      "real_numbers": true,
+      "badge_url": "https://github.com/shreyas-tech7/toolshape/actions/workflows/ci.yml/badge.svg"
+    },
+    {
+      "name": "gatedmind",
+      "repo_url": "https://github.com/shreyas-tech7/gatedmind",
+      "source_ref": "main",
+      "source_note": "v0.2.0 upgrade pull request 4 merged. Read from main.",
+      "pitch": "How do you keep answers inside what each person may read?",
+      "area": "Access control",
+      "version": "0.2.0",
+      "status_line": "v0.2.0. A working demo with a leak benchmark. It is a demo, not a security product.",
+      "headline": {
+        "number": "0 leaks in 280 questions",
+        "unit": "mode 1 pre-filter, seed 2, also 0 in 280 for post-filter",
+        "model_tag": "qwen2.5:3b and llama3.2:3b",
+        "date": "2026-12-07",
+        "results_url": "https://github.com/shreyas-tech7/gatedmind/blob/main/results/llm-qwen2.5-3b-seed2.json"
+      },
+      "outside_check": {
+        "verdict": "OpenFGA v1.23.0 agreed with the built-in resolver on all 12,120 person and document pairs on both seeds, with 0 disagreements.",
+        "results_url": "https://github.com/shreyas-tech7/gatedmind/blob/main/results/openfga-seed2.json"
+      },
+      "docs_url": "https://shreyas-tech7.github.io/gatedmind/demo/",
+      "docs_live": false,
+      "demo_url": null,
+      "demo_label": "No live demo",
+      "chart_value": 94.8,
+      "chart_display": "94.8%",
+      "chart_label": "accuracy, pre-filter, llama3.2:3b, seed 2",
+      "real_numbers": true,
+      "badge_url": "https://github.com/shreyas-tech7/gatedmind/actions/workflows/ci.yml/badge.svg"
+    },
+    {
+      "name": "tracefault",
+      "repo_url": "https://github.com/shreyas-tech7/tracefault",
+      "source_ref": "main",
+      "source_note": "v0.2.0 upgrade pull request 9 merged. Read from main.",
+      "pitch": "Which agent runs failed, and what do they have in common?",
+      "area": "Traces and failure grouping",
+      "version": "0.2.0",
+      "status_line": "v0.2.0. Real-model numbers come from results/real-eval.json and results/record-summary.json.",
+      "headline": {
+        "number": "16/150 (10.7%) and 37/150 (24.7%)",
+        "unit": "real-model traces flagged by any detector in run r3-persistent-2026-12-04",
+        "model_tag": "llama3-2-3b and qwen2-5-3b",
+        "date": "2026-12-04",
+        "results_url": "https://github.com/shreyas-tech7/tracefault/blob/main/results/record-summary.json"
+      },
+      "outside_check": {
+        "verdict": "Flagged public runs resolved 7.6% (12 of 157) against 30.1% (43 of 143) for unflagged runs. context_overflow fired on 0 of 85 runs that ended by exhausting context.",
+        "results_url": "https://github.com/shreyas-tech7/tracefault/blob/main/results/real-eval.json"
+      },
+      "docs_url": null,
+      "docs_live": false,
+      "demo_url": null,
+      "demo_label": "No live demo",
+      "chart_value": 90.0,
+      "chart_display": "90.0%",
+      "chart_label": "failing runs flagged, blind labels",
+      "real_numbers": true,
+      "badge_url": "https://github.com/shreyas-tech7/tracefault/actions/workflows/ci.yml/badge.svg"
+    },
+    {
+      "name": "calibra-eval",
+      "repo_url": "https://github.com/shreyas-tech7/calibra-eval",
+      "source_ref": "main",
+      "source_note": "v0.2.0 upgrade pull request 9 merged. Read from main.",
+      "pitch": "Has the judge been checked before it measures the agent?",
+      "area": "Evals and judges",
+      "version": "0.2.0",
+      "status_line": "v0.2.0. Real open models judged model answers and public human votes on GitHub's free runners.",
+      "headline": {
+        "number": "0.580 agreement with the human pick",
+        "unit": "on 400 MT-Bench votes with ties kept, best of 4 small open judges",
+        "model_tag": "qwen2.5:7b",
+        "date": "2026-12-06",
+        "results_url": "https://github.com/shreyas-tech7/calibra-eval/blob/main/results/real/judge_qwen2.5-7b.json"
+      },
+      "outside_check": {
+        "verdict": "Agreement is 0.080 below the paper's GPT-4 pair (0.660) and 0.050 below human-human (0.630).",
+        "results_url": "https://github.com/shreyas-tech7/calibra-eval/blob/main/results/real/judge_qwen2.5-7b.json"
+      },
+      "docs_url": "https://shreyas-tech7.github.io/calibra-eval/",
+      "docs_live": false,
+      "demo_url": null,
+      "demo_label": "No live demo",
+      "chart_value": 58.0,
+      "chart_display": "58.0%",
+      "chart_label": "agreement with human votes, qwen2.5:7b",
+      "real_numbers": true,
+      "badge_url": "https://github.com/shreyas-tech7/calibra-eval/actions/workflows/ci.yml/badge.svg"
+    }
+  ],
+  "findings": [
+    {
+      "text": "**Small open models stress a system but do not settle a ranking.** In [toolshape](https://github.com/shreyas-tech7/toolshape/tree/upgrade/v2/results/record), `llama3.2:3b` and `qwen2.5:3b` passed at most 42% of tasks in shape D and 0% in shape C. In [calibra-eval](https://github.com/shreyas-tech7/calibra-eval/blob/main/results/real/judge_qwen2.5-7b.json), the best of four small open judges, `qwen2.5:7b`, agreed with 400 MT-Bench human votes 0.580 of the time, against 0.660 reported for GPT-4 in the paper."
+    },
+    {
+      "text": "**A cheaper design or a later cleanup can cost more than it saves.** In [gatedmind](https://github.com/shreyas-tech7/gatedmind/blob/main/results/llm-qwen2.5-3b-seed2.json), redaction after the answer leaked 1 of 560 answers on seed 2, and against qwen2.5:3b an attacker got 5 of 15 goals past it in an automated red-team run. Pre-filter and post-filter leaked 0 of 560 answers and 0 of 15 red-team goals. In [toolshape](https://github.com/shreyas-tech7/toolshape/tree/upgrade/v2/results/record), shape C used 73.0% fewer input tokens for `llama3.2:3b` but passed 0% of tasks, and it passed 0% to 2% across all three models."
+    },
+    {
+      "text": "**No lost jobs and no duplicate effects are two different guarantees.** [agentqueue](https://github.com/shreyas-tech7/agentqueue/blob/main/results/record/main-3/summary.json) applied 0 duplicate side effects and lost 0 of 1,200 jobs across 6 runs and 130 worker kills. huey lost 41 of 1,200 jobs (3.4%) with 0 duplicates, and the naive retry loop sent 4 duplicate side effects with 0 missing. [tracefault](https://github.com/shreyas-tech7/tracefault/blob/main/results/real-eval.json) shows the same split in detection: repeated calls had 100.0% recall but 27.7% precision, and timeout had 80.0% recall with 84.2% precision."
+    },
+    {
+      "text": "**Outside checks confirm the core rules and show where the numbers stop.** [gatedmind](https://github.com/shreyas-tech7/gatedmind/blob/main/results/openfga-seed2.json)'s access resolver agreed with OpenFGA v1.23.0 on all 12,120 person and document pairs on both seeds, with 0 disagreements. [agentqueue](https://github.com/shreyas-tech7/agentqueue/blob/main/results/record/main-3/summary.json)'s huey comparison found 41 missing jobs of 1,200 with p = 0.031. [tracefault](https://github.com/shreyas-tech7/tracefault/blob/main/results/real-eval.json)'s flagged public runs resolved 7.6% of the time (12 of 157) against 30.1% (43 of 143) for unflagged runs. [calibra-eval](https://github.com/shreyas-tech7/calibra-eval/blob/main/results/real/judge_qwen2.5-7b.json)'s best judge sat 0.080 below the paper's GPT-4 agreement of 0.660."
+    },
+    {
+      "text": "**Real runs break in ways scripted tests do not predict.** [tracefault](https://github.com/shreyas-tech7/tracefault/blob/main/results/real-eval.json) flagged 37.8% of clean public runs (31 of 82), and its context_overflow detector fired on 0 of 85 runs that ended by exhausting context. [toolshape](https://github.com/shreyas-tech7/toolshape/blob/upgrade/v2/README.md) found that 119 of 238 failed shape C episodes ended with an empty reply, a call written as text or giving up."
+    },
+    {
+      "text": "**More parts do not always help.** [calibra-eval](https://github.com/shreyas-tech7/calibra-eval/blob/main/results/real/ensembles.json)'s majority of three model families agreed with humans 0.383 of the time against 0.580 for the best single judge (p < 0.001), and swap-and-average of three families reached 0.600 with no clear difference from its bar. [gatedmind](https://github.com/shreyas-tech7/gatedmind/blob/main/results/redactor-seed2.json)'s overlap redactor plus embeddings scored the same as overlap alone, 0 leaks in 280 questions per model."
+    }
+  ],
+  "profile": {
+    "public_repo_count": 16,
+    "public_repos": [
+      "shreyas-tech7",
+      "agentqueue",
+      "toolshape",
+      "gatedmind",
+      "tracefault",
+      "calibra-eval",
+      "free-agent-fleet",
+      "claude-orchestrator-stack",
+      "TITAN-Runner",
+      "malicious-url-detector",
+      "sentinel",
+      "promptvault",
+      "Prept",
+      "Vertex",
+      "keystone"
+    ],
+    "flagships_outside_lab": [
+      {
+        "name": "free-agent-fleet",
+        "url": "https://github.com/shreyas-tech7/free-agent-fleet"
+      },
+      {
+        "name": "claude-orchestrator-stack",
+        "url": "https://github.com/shreyas-tech7/claude-orchestrator-stack"
+      },
+      {
+        "name": "TITAN-Runner",
+        "url": "https://github.com/shreyas-tech7/TITAN-Runner",
+        "cron_minutes": 15
+      }
+    ],
+    "earlier_builds_claims": [
+      {
+        "name": "malicious-url-detector",
+        "precision": 0.92,
+        "recall": 0.91
+      },
+      {
+        "name": "sentinel",
+        "vulnerability_classes": 45
+      },
+      {
+        "name": "Vertex",
+        "model": "TI-84 Plus CE"
+      }
+    ]
+  }
+}
