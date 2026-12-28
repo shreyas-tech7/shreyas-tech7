@@ -136,6 +136,23 @@ Runs LLM jobs that survive crashes, stay inside free-tier rate limits and never 
 
 ---
 
+## Open source
+
+I run an AI agent that finds, fixes and ships bugs in open-source projects that welcome AI contributions.
+
+| Repo | Change | Status |
+|---|---|---|
+| [hippke/wotan #102](https://github.com/hippke/wotan/pull/102) | Fix an `IndexError` in ridge, lasso and elasticnet on short segments | Merged by the maintainer on 2026-12-26 |
+
+- Merged pull requests: 1
+- Merge rate: 1 of 1 finished pull requests merged, and 0 closed without a merge
+- Repos with a merged pull request: 1
+- The agent started this work on 2026-12-25
+
+One more pull request is open and waits for a maintainer review. An open pull request is not a contribution, so this list shows merged work only.
+
+---
+
 ## Earlier builds
 
 | Project | What it is | Links |
@@ -157,7 +174,7 @@ Runs LLM jobs that survive crashes, stay inside free-tier rate limits and never 
 ![MCP](https://img.shields.io/badge/MCP-0D1117?style=for-the-badge&logo=modelcontextprotocol&logoColor=white)
 ![Hermes Agent](https://img.shields.io/badge/Hermes_Agent-0D1117?style=for-the-badge&logoColor=white)
 ![OpenRouter](https://img.shields.io/badge/OpenRouter-0D1117?style=for-the-badge&logo=openrouter&logoColor=white)
-![Groq](https://img.shields.io/badge/Groq-0D1117?style=for-the-badge&logoColor=F55036)
+![Groq](https://img.shields.io/badge/Groq-0D1117?style=for-the-badge&logo=groq&logoColor=F55036)
 ![Gemini](https://img.shields.io/badge/Gemini-0D1117?style=for-the-badge&logo=googlegemini&logoColor=8E75B2)
 ![Hugging Face](https://img.shields.io/badge/Hugging_Face-0D1117?style=for-the-badge&logo=huggingface&logoColor=FFD21E)
 ![n8n](https://img.shields.io/badge/n8n-0D1117?style=for-the-badge&logo=n8n&logoColor=EA4B71)
