@@ -9,7 +9,7 @@
 <br />
 
 <img src="https://komarev.com/ghpvc/?username=shreyas-tech7&label=Profile%20views&color=1F6FEB&style=flat-square" alt="Profile views" />
-<a href="https://github.com/shreyas-tech7?tab=repositories"><img src="https://img.shields.io/badge/Public_repos-30%2B-8B5CF6?style=flat-square&logo=github" alt="Public repos" /></a>
+<a href="https://github.com/shreyas-tech7?tab=repositories"><img src="https://img.shields.io/badge/Public_repos-16_own_%2C_14_forks-8B5CF6?style=flat-square&logo=github" alt="16 own public repos and 14 forks" /></a>
 <img src="https://img.shields.io/badge/Built_with-Claude_Code-D97757?style=flat-square&logo=anthropic&logoColor=white" alt="Built with Claude Code" />
 
 </div>
@@ -30,18 +30,20 @@ principles: [free-tier first, no silent failures, gates before sends and spends,
 
 ---
 
-## 🆕 What's new (November 2026)
+## 🆕 What's new (updated 2026-12-28)
 
 <p>
 <a href="https://github.com/shreyas-tech7/free-agent-fleet"><img src="https://img.shields.io/badge/NEW-free--agent--fleet-8B5CF6?style=for-the-badge&labelColor=0D1117" alt="free-agent-fleet" /></a>
 <a href="https://github.com/shreyas-tech7/claude-orchestrator-stack"><img src="https://img.shields.io/badge/NEW-claude--orchestrator--stack-8B5CF6?style=for-the-badge&labelColor=0D1117" alt="claude-orchestrator-stack" /></a>
 <a href="https://github.com/shreyas-tech7/agentqueue"><img src="https://img.shields.io/badge/NEW-agentqueue-8B5CF6?style=for-the-badge&labelColor=0D1117" alt="agentqueue" /></a>
-<a href="#agent-systems-lab"><img src="https://img.shields.io/badge/NEW-19_agent_systems_repos-1F6FEB?style=for-the-badge&labelColor=0D1117" alt="Agent systems lab" /></a>
+<a href="#agent-systems-lab"><img src="https://img.shields.io/badge/NEW-4_public_agent_systems_repos-1F6FEB?style=for-the-badge&labelColor=0D1117" alt="Agent systems lab" /></a>
 </p>
+
+<p><sub>Status on 2026-12-28: 16 own public repos and 14 public forks.</sub></p>
 
 - **Launched a self-running agent business.** [free-agent-fleet](https://github.com/shreyas-tech7/free-agent-fleet) puts seven agents on one Linux box for $0, with approval gates and a kill switch.
 - **Open-sourced my whole build setup.** [claude-orchestrator-stack](https://github.com/shreyas-tech7/claude-orchestrator-stack) is the router, rules and prompts I use to direct Claude Code.
-- **Shipped 19 agent systems repos in one push.** Each one tests a single production question: handoffs, judges, memory, routing, cost, and access control. See the [lab](#agent-systems-lab) below.
+- **Shipped a set of focused agent systems repos. Four are public today:** [calibra-eval](https://github.com/shreyas-tech7/calibra-eval), [tracefault](https://github.com/shreyas-tech7/tracefault), [toolshape](https://github.com/shreyas-tech7/toolshape) and [gatedmind](https://github.com/shreyas-tech7/gatedmind). Each one tests a single production question. See the [lab](#agent-systems-lab) below.
 
 ---
 
@@ -110,29 +112,14 @@ Runs LLM jobs that survive crashes, stay inside free-tier rate limits and never 
 
 ## Agent systems lab
 
-`NEW` · Released November 2026 · Small, focused repos that each answer one hard question about running agents in production. Each one ships with CI, a benchmark and a Limits section that says which numbers come from real runs and which come from offline fixtures.
+`NEW` · Released November 2026 · Small, focused public repos that each answer one hard question about running agents in production. Each one ships with CI, a benchmark and a Limits section that says which numbers come from real runs and which come from offline fixtures.
 
 | Area | Repo | What it does |
 |---|---|---|
-| **Orchestration** | [splitbench](https://github.com/shreyas-tech7/splitbench) | One agent or a team of agents? Compares both under the same token and tool budget. |
-| | [handoffpact](https://github.com/shreyas-tech7/handoffpact) | Contract checks on agent-to-agent messages that stop a bad handoff before the next agent acts. |
-| | [gatedcrew](https://github.com/shreyas-tech7/shiftlog) | Runs a coding agent in short, logged sessions with written budgets and approvals. |
-| | [toolcut](https://github.com/shreyas-tech7/toolshape) | Holds one API fixed and measures what each MCP tool design costs an agent. |
+| **Orchestration** | [toolshape](https://github.com/shreyas-tech7/toolshape) | Holds one API fixed and measures what each MCP tool design costs an agent. |
 | **Evals and observability** | [calibra-eval](https://github.com/shreyas-tech7/calibra-eval) | Grades the LLM judge itself before you trust its scores. |
 | | [tracefault](https://github.com/shreyas-tech7/tracefault) | Finds failed agent runs in traces, groups them by cause and can gate a CI job. |
-| | [deskbench](https://github.com/shreyas-tech7/deskbench) | Tests support agents on the written rules of three small businesses. |
-| | [recallbench](https://github.com/shreyas-tech7/recallbench) | Scores how agent memory keeps, updates and forgets facts across sessions. |
-| | [skilltrial](https://github.com/shreyas-tech7/skilltest) | Checks whether an Agent Skill description triggers when it should. |
-| | [agents-md-census](https://github.com/shreyas-tech7/agents-md-census) | Measures what 1,065 repos put in their AGENTS.md and CLAUDE.md files and whether it stays true. |
-| **Cost and routing** | [cascadelab](https://github.com/shreyas-tech7/cascadelab) | Measures when a cheap model is enough and when to escalate. |
-| | [distillroute](https://github.com/shreyas-tech7/distillroute) | Trains a tiny classifier that handles easy tickets and sends the rest to the LLM. |
-| | [cpu-rag-lab](https://github.com/shreyas-tech7/cpu-rag-lab) | Picks chunk size and retriever for local search on a plain CPU, with real measurements. |
-| **Business automation** | [askledger](https://github.com/shreyas-tech7/askledger) | Plain-English questions over a business database, with SQL checked before it runs. |
-| | [csvmend](https://github.com/shreyas-tech7/csvmend) | Cleans messy spreadsheet exports. The model plans and readable code applies the fix. |
-| | [permitcheck](https://github.com/shreyas-tech7/permitcheck) | Checks permit applications against a city code with citations. The model reads and code decides. |
-| | [driftpatch](https://github.com/shreyas-tech7/driftpatch) | Patches a hand-written API client when the vendor's OpenAPI spec changes. |
-| | [gatedmind](https://github.com/shreyas-tech7/gatedmind) | A company assistant that never shows a person a document they may not read. |
-| **Learning** | [agentbook](https://github.com/shreyas-tech7/agentbook) | Twelve agent patterns as short, tested Python files with no framework in the way. |
+| **Business automation** | [gatedmind](https://github.com/shreyas-tech7/gatedmind) | A company assistant that never shows a person a document they may not read. |
 
 ---
 
@@ -145,11 +132,11 @@ I run an AI agent that finds, fixes and ships bugs in open-source projects that 
 | [hippke/wotan #102](https://github.com/hippke/wotan/pull/102) | Fix an `IndexError` in ridge, lasso and elasticnet on short segments | Merged by the maintainer on 2026-12-26 |
 
 - Merged pull requests: 1
-- Merge rate: 1 of 1 finished pull requests merged, and 0 closed without a merge
+- Closed pull requests: 3 (1 merged and 2 closed without a merge)
 - Repos with a merged pull request: 1
-- The agent started this work on 2026-12-25
+- Open pull requests: 12 (as of 2026-12-28)
 
-One more pull request is open and waits for a maintainer review. An open pull request is not a contribution, so this list shows merged work only.
+These counts cover pull requests from this account to other owners' repos, read from GitHub on 2026-12-28. Open pull requests wait for maintainer review. An open pull request is not a contribution, so this table shows merged work only.
 
 ---
 
@@ -174,7 +161,7 @@ One more pull request is open and waits for a maintainer review. An open pull re
 ![MCP](https://img.shields.io/badge/MCP-0D1117?style=for-the-badge&logo=modelcontextprotocol&logoColor=white)
 ![Hermes Agent](https://img.shields.io/badge/Hermes_Agent-0D1117?style=for-the-badge&logoColor=white)
 ![OpenRouter](https://img.shields.io/badge/OpenRouter-0D1117?style=for-the-badge&logo=openrouter&logoColor=white)
-![Groq](https://img.shields.io/badge/Groq-0D1117?style=for-the-badge&logoColor=F55036)
+![Groq](https://img.shields.io/badge/Groq-0D1117?style=for-the-badge&logo=groq&logoColor=F55036)
 ![Gemini](https://img.shields.io/badge/Gemini-0D1117?style=for-the-badge&logo=googlegemini&logoColor=8E75B2)
 ![Hugging Face](https://img.shields.io/badge/Hugging_Face-0D1117?style=for-the-badge&logo=huggingface&logoColor=FFD21E)
 ![n8n](https://img.shields.io/badge/n8n-0D1117?style=for-the-badge&logo=n8n&logoColor=EA4B71)
@@ -210,11 +197,6 @@ One more pull request is open and waits for a maintainer review. An open pull re
 
 <div align="center">
 
-<img height="165" src="https://github-readme-stats.vercel.app/api?username=shreyas-tech7&show_icons=true&include_all_commits=true&theme=tokyonight&hide_border=true&bg_color=00000000&title_color=58A6FF&icon_color=8B5CF6" alt="GitHub stats" />
-<img height="165" src="https://github-readme-stats.vercel.app/api/top-langs/?username=shreyas-tech7&layout=compact&langs_count=8&theme=tokyonight&hide_border=true&bg_color=00000000&title_color=58A6FF" alt="Top languages" />
-
-<br />
-
 <img src="https://streak-stats.demolab.com?user=shreyas-tech7&theme=tokyonight&hide_border=true&background=00000000&ring=8B5CF6&fire=58A6FF&currStreakLabel=58A6FF" alt="Contribution streak" />
 
 <br />
@@ -233,9 +215,11 @@ One more pull request is open and waits for a maintainer review. An open pull re
 python3 scripts/portfolio_check.py --all --queue queue-result.json
 ```
 
-Options: `--json` prints JSON. `--dry-run` lists the repos without checks. `--timeout 5` sets the HEAD timeout. `--queue <path>` reads a queue file with repo rows and tiers, then writes the checked repo list back with a verdict. A single repo also works: `python3 scripts/portfolio_check.py shreyas-tech7/agentqueue`.
+Options: `--json` prints JSON. `--dry-run` lists the repos without checks. `--timeout 5` sets the timeout for each API call and link check. `--queue <path>` reads a queue file with repo rows and tiers, then writes the checked repo list back with a verdict. If the file does not exist, it writes the checked list there. A single repo also works: `python3 scripts/portfolio_check.py shreyas-tech7/agentqueue`.
 
-It runs 8 checks: README heading matches the repo name, quick start command block, CI state on the default branch, README links by one HEAD request, LICENSE file and id, AGENTS.md and README.md pair, leftover draft markers in README or docs, and linked image paths. Each repo gets one verdict: `ready`, `needs-work` or `blocked`. `blocked` means the repo or its README cannot be read, or an API call is rate-limited.
+A token is optional. `--all` makes about three GitHub API reads per repo, so a run over 30 public repos without a token can pass the unauthenticated limit of 60 requests per hour and mark the rest `blocked`. Set `GITHUB_TOKEN` or `GH_TOKEN` to raise the limit.
+
+It runs 8 checks: README heading matches the repo name, quick start command block, CI state on the default branch, README links (one HEAD request per link), LICENSE file and id, AGENTS.md and README.md pair, leftover draft markers in README or docs, and linked image paths. Each repo gets one verdict: `ready`, `needs-work` or `blocked`. `blocked` means the repo or its README cannot be read, or an API call is rate-limited.
 
 Run the offline tests:
 
