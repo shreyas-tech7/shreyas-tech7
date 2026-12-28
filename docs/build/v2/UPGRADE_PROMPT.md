@@ -36,7 +36,7 @@ Structure:
 
 1. A one-line headline about designing AI systems that run on their own, then two or three short sentences on how the owner works: plans the system, directs agents to build it, and lets tests and evals decide.
 2. "Agent reliability stack": one short paragraph and a simple diagram (Mermaid) of how the five fit around one agent: queue, tools, access, traces, evals. Then a table generated from `docs/lab.json` by `scripts/build_readme.py`: repo, the question it answers, the real headline result with model and link to the file, the outside check verdict, the demo link. Then "More experiments": the compact table of the other 15.
-3. "Findings": five to seven bullets, each one a cross-repo finding backed by two or more lab results, with links. Example shape: "Small judges disagree with humans more than with each other: see calibra-eval and deskbench." Write only what the numbers show.
+3. "Findings": five to seven bullets, each one a cross-repo finding backed by two or more lab results, with links. Example shape: "Small judges disagree with humans more than with each other: see calibra-eval and tracefault." Write only what the numbers show.
 4. "How it was built": an honest line that AI agents wrote most of the code under the owner's direction, with links to the build prompts in each repo and to the owner's orchestrator setup repo if it exists. This honesty is a strength, so keep it short and plain.
 5. Flagship systems outside the lab that are already in the README: keep them, check their links.
 6. A short toolbox. Remove badges that do not load. Prefer fewer, working badges.
