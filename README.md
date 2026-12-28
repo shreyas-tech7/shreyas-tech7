@@ -212,10 +212,10 @@ These counts cover pull requests from this account to other owners' repos, read 
 `scripts/portfolio_check.py` checks public repos for portfolio readiness with the Python standard library only. No token is needed for public reads.
 
 ```bash
-python3 scripts/portfolio_check.py --all --queue queue-result.json
+python3 scripts/portfolio_check.py shreyas-tech7/agentqueue
 ```
 
-Options: `--json` prints JSON. `--dry-run` lists the repos without checks. `--timeout 5` sets the timeout for each API call and link check. `--queue <path>` reads a queue file with repo rows and tiers, then writes the checked repo list back with a verdict. If the file does not exist, it writes the checked list there. A single repo also works: `python3 scripts/portfolio_check.py shreyas-tech7/agentqueue`.
+Options: `--all` checks every public repo. `--json` prints JSON. `--dry-run` lists the repos without checks. `--timeout 5` sets the timeout for each API call and link check. `--queue <path>` reads a queue file with repo rows and tiers, then writes the checked repo list back with a verdict. If the file does not exist, it writes the checked list there. A single repo or `owner/repo` argument works, as in the example above.
 
 A token is optional. `--all` makes about three GitHub API reads per repo, so a run over 30 public repos without a token can pass the unauthenticated limit of 60 requests per hour and mark the rest `blocked`. Set `GITHUB_TOKEN` or `GH_TOKEN` to raise the limit.
 
