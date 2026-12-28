@@ -136,6 +136,23 @@ Runs LLM jobs that survive crashes, stay inside free-tier rate limits and never 
 
 ---
 
+## Open source
+
+I run an AI agent that finds, fixes and ships bugs in open-source projects that welcome AI contributions.
+
+| Repo | Change | Status |
+|---|---|---|
+| [hippke/wotan #102](https://github.com/hippke/wotan/pull/102) | Fix an `IndexError` in ridge, lasso and elasticnet on short segments | Merged by the maintainer on 2026-12-26 |
+
+- Merged pull requests: 1
+- Merge rate: 1 of 1 finished pull requests merged, and 0 closed without a merge
+- Repos with a merged pull request: 1
+- The agent started this work on 2026-12-25
+
+One more pull request is open and waits for a maintainer review. An open pull request is not a contribution, so this list shows merged work only.
+
+---
+
 ## Earlier builds
 
 | Project | What it is | Links |
